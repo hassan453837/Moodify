@@ -3,6 +3,19 @@ import { Github, Twitter, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function About() {
+  const teamMembers = [
+    {
+      name: "Saad Ahmed",
+      role: "UI/UX Designer",
+      initials: "SA"
+    },
+    {
+      name: "Muhammad Hassan",
+      role: "ML Engineer",
+      initials: "MH"
+    }
+  ];
+
   return (
     <div className="min-h-screen pt-24 pb-12 px-4">
       <div className="container mx-auto max-w-4xl">
@@ -34,17 +47,17 @@ export default function About() {
 
         <div className="mb-16">
           <h2 className="text-3xl font-bold font-display text-center mb-8">Meet the Team</h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            {[1, 2, 3].map((i) => (
-              <Card key={i} className="p-6 text-center hover:shadow-lg transition-shadow">
+          <div className="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto">
+            {teamMembers.map((member) => (
+              <Card key={member.name} className="p-6 text-center hover:shadow-lg transition-shadow">
                 <div className="w-24 h-24 rounded-full bg-muted mx-auto mb-4 overflow-hidden relative group">
                   {/* Placeholder for team avatars */}
                   <div className="absolute inset-0 bg-primary/10 flex items-center justify-center text-primary font-bold text-2xl">
-                    TM
+                    {member.initials}
                   </div>
                 </div>
-                <h3 className="font-bold text-lg mb-1">Team Member {i}</h3>
-                <p className="text-sm text-muted-foreground mb-4">Full Stack Engineer</p>
+                <h3 className="font-bold text-lg mb-1">{member.name}</h3>
+                <p className="text-sm text-muted-foreground mb-4">{member.role}</p>
                 <div className="flex justify-center gap-2">
                   <Button variant="ghost" size="icon" className="h-8 w-8">
                     <Github className="w-4 h-4" />
